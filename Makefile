@@ -93,9 +93,15 @@ graph-models: check-python-venv check-myauth-path
 		-o $(GENERAL__APPNAME)-models.png
 
 # Prepare a new release
-# Update the graph of the models, translation files and the version in the package
+# Updates:
+#    - CHANGELOG.md with a new version section if it doesn't exist
+#    - __version__ in $(GENERAL__PACKAGE)/__init__.py
+#    - package.json version and rebuild node modules
+#    - Translation template
+#    - Versions in README.md
+#    - Requirements in README.md
 .PHONY: prepare-release
-prepare-release: pot graph-models
+prepare-release: pot graph-models requirements
 	@echo "Preparing a release…"
 	@read -p "New Version Number: " new_version; \
 	if ! grep -qE "^## \[$$new_version\]" CHANGELOG.md; then \
@@ -109,11 +115,6 @@ prepare-release: pot graph-models
 	fi; \
 	sed -i "/__version__ = /c\__version__ = \"$$new_version\"" $(GENERAL__PACKAGE)/__init__.py; \
 	echo "Updated version in $(TEXT_BOLD)$(GENERAL__PACKAGE)/__init__.py$(TEXT_BOLD_END)"; \
-	# Update the version in package.json and rebuild node modules \
-#	sed -i -E "\|\"version\"\: |s|\"\: .*|\"\: \"$$new_version\",|g" package.json; \
-#	rm -rf node_modules; \
-#	rm package-lock.json; \
-#	npm install; \
 	if [[ $$new_version =~ (alpha|beta) ]]; then \
 		echo "$(TEXT_COLOR_RED)$(TEXT_BOLD)Pre-release$(TEXT_RESET) version detected!"; \
 		git restore $(DJANGO__TRANSLATION_DIRECTORY)/django.pot; \

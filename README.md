@@ -22,6 +22,7 @@ ______________________________________________________________________
 
 <!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=2 -->
 
+- [Requirements](#requirements)
 - [Installation](#installation)
   - [Step 0.5: Install AA-Discordbot](#step-05-install-aa-discordbot)
   - [Step 1: Install the Package](#step-1-install-the-package)
@@ -37,6 +38,25 @@ ______________________________________________________________________
 <!-- mdformat-toc end -->
 
 ______________________________________________________________________
+
+<!-- requirements:generated:start -->
+
+## Requirements<a name="requirements"></a>
+
+> [!NOTE]
+>
+> All requirements except Python are installed or updated automatically if needed.
+>
+> If the required Alliance Auth version is higher than your installed version, update Alliance Auth manually first to prevent issues.
+
+| Requirement                                                        | Version constraint |
+| ------------------------------------------------------------------ | ------------------ |
+| Python                                                             | `>=3.11,<3.15`     |
+| [Alliance Auth](https://pypi.org/project/allianceauth/)            | `>=5,<6`           |
+| [AA-Discordbot](https://pypi.org/project/allianceauth-discordbot/) | `>=3.0.5`          |
+| [feedparser](https://pypi.org/project/feedparser/)                 | —                  |
+
+<!-- requirements:generated:end -->
 
 ## Installation<a name="installation"></a>
 
