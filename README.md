@@ -32,6 +32,8 @@ ______________________________________________________________________
 - [Discord Bot Commands](#discord-bot-commands)
 - [Updating](#updating)
 - [Changelog](#changelog)
+  - [3.1.0 - 2026-08-04](#310---2026-08-04)
+    - [Changed](#changed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -143,9 +145,19 @@ python manage.py migrate
 
 Finally, restart your supervisor services for AA.
 
+<!-- changelog:generated:start -->
+
 ## Changelog<a name="changelog"></a>
 
-See [CHANGELOG.md]
+### [3.1.0](https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.0.1...v3.1.0) - 2026-08-04<a name="310---2026-08-04"></a>
+
+#### Changed<a name="changed"></a>
+
+- Use `pk` instead of `id` when referring to the primary key of a model instance, since `id` is not guaranteed to be the primary key in Django.
+
+See the [full changelog](https://github.com/ppfeufer/aa-rss-to-discord/blob/master/CHANGELOG.md).
+
+<!-- changelog:generated:end -->
 
 ## Translation Status<a name="translation-status"></a>
 
@@ -164,6 +176,5 @@ Please make sure to read the [Contribution Guidelines].\
 <!-- Links -->
 
 [badge: translation status]: https://weblate.ppfeufer.de/widget/alliance-auth-apps/aa-rss-to-discord/svg-badge.svg "Translation Status"
-[changelog.md]: https://github.com/ppfeufer/aa-rss-to-discord/blob/master/CHANGELOG.md "Changelog"
 [contribution guidelines]: https://github.com/ppfeufer/aa-rss-to-discord/blob/master/CONTRIBUTING.md "Contribution Guidelines"
 [weblate engage]: https://weblate.ppfeufer.de/engage/alliance-auth-apps/ "Weblate Translations"
