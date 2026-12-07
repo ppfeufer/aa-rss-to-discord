@@ -32,8 +32,8 @@ ______________________________________________________________________
 - [Discord Bot Commands](#discord-bot-commands)
 - [Updating](#updating)
 - [Changelog](#changelog)
-  - [3.1.0 - 2026-08-04](#310---2026-08-04)
-    - [Changed](#changed)
+  - [3.2.0 - 2026-12-07](#320---2026-12-07)
+    - [Removed](#removed)
 - [Translation Status](#translation-status)
 - [Contributing](#contributing)
 
@@ -53,7 +53,7 @@ ______________________________________________________________________
 
 | Requirement                                                        | Version constraint |
 | ------------------------------------------------------------------ | ------------------ |
-| Python                                                             | `>=3.11,<3.15`     |
+| Python                                                             | `>=3.12,<3.15`     |
 | [Alliance Auth](https://pypi.org/project/allianceauth/)            | `>=5,<6`           |
 | [AA-Discordbot](https://pypi.org/project/allianceauth-discordbot/) | `>=3.0.5`          |
 | [feedparser](https://pypi.org/project/feedparser/)                 | —                  |
@@ -83,7 +83,7 @@ Make sure you're in the virtual environment (venv) of your Alliance Auth
 installation Then install the latest release directly from PyPi.
 
 ```shell
-pip install aa-rss-to-discord==3.1.0
+pip install aa-rss-to-discord==3.2.0
 ```
 
 ### Step 2: Configure Alliance Auth<a name="step-2-configure-alliance-auth"></a>
@@ -138,7 +138,7 @@ To update your existing installation of Alliance Auth RSS to Discord, first enab
 virtual environment (venv) of your Alliance Auth installation.
 
 ```bash
-pip install aa-rss-to-discord==3.1.0
+pip install aa-rss-to-discord==3.2.0
 
 python manage.py migrate
 ```
@@ -149,11 +149,11 @@ Finally, restart your supervisor services for AA.
 
 ## Changelog<a name="changelog"></a>
 
-### [3.1.0](https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.0.1...v3.1.0) - 2026-08-04<a name="310---2026-08-04"></a>
+### [3.2.0](https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.1.0...v3.2.0) - 2026-12-07<a name="320---2026-12-07"></a>
 
-#### Changed<a name="changed"></a>
+#### Removed<a name="removed"></a>
 
-- Use `pk` instead of `id` when referring to the primary key of a model instance, since `id` is not guaranteed to be the primary key in Django.
+- Support for Python 3.11
 
 See the [full changelog](https://github.com/ppfeufer/aa-rss-to-discord/blob/master/CHANGELOG.md).
 
