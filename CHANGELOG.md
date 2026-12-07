@@ -48,6 +48,12 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [3.2.0] - 2026-12-07
+
+### Removed
+
+- Support for Python 3.10 and 3.11
+
 ## [3.1.0] - 2026-08-04
 
 ### Changed
@@ -499,6 +505,7 @@ Run migrations after updating as usual.
 [3.0.0]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v2.6.0...v3.0.0 "v3.0.0"
 [3.0.1]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.0.0...v3.0.1 "v3.0.1"
 [3.1.0]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.0.1...v3.1.0 "v3.1.0"
-[in development]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.1.0...HEAD "In Development"
+[3.2.0]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.1.0...v3.2.0 "v3.2.0"
+[in development]: https://github.com/ppfeufer/aa-rss-to-discord/compare/v3.2.0...HEAD "In Development"
 [keep a changelog]: http://keepachangelog.com/ "Keep a Changelog"
 [semantic versioning]: http://semver.org/ "Semantic Versioning"
