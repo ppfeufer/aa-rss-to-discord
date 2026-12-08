@@ -196,6 +196,58 @@ class TestHelperProcessRssFeed(BaseTestCase):
             self.assertIsNotNone(called_message)
             self.assertIn(mock_rss_feed.url, called_message)
 
+    def test_posts_changed_entry_when_previous_item_exists(self):
+        """
+        Test that a changed entry is posted when a previous item for the feed exists.
+
+        :return:
+        :rtype:
+        """
+
+        entry = {
+            "title": "Changed Entry",
+            "link": "http://example.com/changed",
+            "id": "456",
+        }
+
+        with (
+            patch(
+                "aa_rss_to_discord.tasks.RssFeeds.objects.select_related"
+            ) as mock_select_related,
+            patch(
+                "aa_rss_to_discord.tasks.feedparser.parse",
+                return_value=SimpleNamespace(entries=[entry]),
+            ),
+            patch("aa_rss_to_discord.tasks.LastItem.objects.filter") as mock_filter,
+            patch(
+                "aa_rss_to_discord.tasks.LastItem.objects.update_or_create"
+            ) as mock_update_or_create,
+            patch("aa_rss_to_discord.tasks.send_message") as mock_send_message,
+            patch("aa_rss_to_discord.tasks.logger.debug") as mock_logger_debug,
+        ):
+            mock_rss_feed = MagicMock(
+                discord_channel=MagicMock(channel=12345),
+                name="Existing Feed",
+                url="http://example.com",
+            )
+            mock_rss_feed.name = "Existing Feed"
+            mock_select_related.return_value.get.return_value = mock_rss_feed
+            mock_filter.return_value.first.return_value = MagicMock(
+                rss_item_time=None,
+                rss_item_title="Old Entry",
+                rss_item_link="http://example.com/old",
+                rss_item_guid="123",
+            )
+
+            _process_feed(1)
+
+            mock_update_or_create.assert_called_once()
+            mock_send_message.assert_called_once_with(
+                channel_id=12345,
+                message="**Existing Feed**\nhttp://example.com/changed",
+            )
+            mock_logger_debug.assert_not_called()
+
     def test_skips_posting_duplicate_entry(self):
         """
         Test that _process_feed skips posting a duplicate entry to Discord.
