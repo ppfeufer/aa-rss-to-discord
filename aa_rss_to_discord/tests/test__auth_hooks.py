@@ -1,12 +1,14 @@
 # Standard Library
 from unittest import mock
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA RSS to Discord
 from aa_rss_to_discord.auth_hooks import register_cogs
-from aa_rss_to_discord.tests import BaseTestCase
 
 
-class TestAuthHooks(BaseTestCase):
+class TestRegisterCogs(NoSocketsTestCase):
     """
     Test the auth hooks
     """
