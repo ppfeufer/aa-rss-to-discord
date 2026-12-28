@@ -6,14 +6,16 @@ Test cases for the fetch_rss task
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA RSS to Discord
 from aa_rss_to_discord.constants import USER_AGENT
 from aa_rss_to_discord.models import RssFeeds
 from aa_rss_to_discord.tasks import _process_feed, fetch_rss
-from aa_rss_to_discord.tests import BaseTestCase
 
 
-class TestFetchRss(BaseTestCase):
+class TestFetchRss(NoSocketsTestCase):
     """
     Test cases for the fetch_rss task
     """
@@ -89,7 +91,7 @@ class TestFetchRss(BaseTestCase):
             mock_logger_debug.assert_called_once_with("No RSS feed ids to dispatch.")
 
 
-class TestHelperProcessRssFeed(BaseTestCase):
+class TestProcessFeed(NoSocketsTestCase):
     """
     Test cases for the _process_feed task
     """
@@ -127,7 +129,7 @@ class TestHelperProcessRssFeed(BaseTestCase):
                 "aa_rss_to_discord.tasks.feedparser.parse", return_value={}
             ) as mock_parse,
         ):
-            mock_rss_feed = MagicMock(url="http://example.com", name="No Entries Feed")
+            mock_rss_feed = MagicMock(url="http://example.com", name="Bajor News")
             mock_select_related.return_value.get.return_value = mock_rss_feed
 
             _process_feed(1)
@@ -160,7 +162,7 @@ class TestHelperProcessRssFeed(BaseTestCase):
         ):
             mock_rss_feed = MagicMock(
                 discord_channel=MagicMock(channel=12345),
-                name="Test Feed",
+                name="Deep Space Nine",
                 url="http://example.com",
             )
             mock_select_related.return_value.get.return_value = mock_rss_feed

@@ -1,12 +1,14 @@
 # Third Party
 from aadiscordbot.models import Channels, Servers
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA RSS to Discord
 from aa_rss_to_discord.models import LastItem, RssFeeds
-from aa_rss_to_discord.tests import BaseTestCase
 
 
-class TestRssFeeds(BaseTestCase):
+class TestRssFeeds(NoSocketsTestCase):
     """
     Test the RssFeeds model.
     """
@@ -20,11 +22,11 @@ class TestRssFeeds(BaseTestCase):
         """
 
         feed = RssFeeds.objects.create(
-            name="Feed 1", url="http://example.com/rss", enabled=True
+            name="Argus RSS", url="http://example.com/rss", enabled=True
         )
         retrieved_feed = RssFeeds.objects.get(id=feed.id)
 
-        self.assertEqual(retrieved_feed.name, "Feed 1")
+        self.assertEqual(retrieved_feed.name, "Argus RSS")
         self.assertEqual(retrieved_feed.url, "http://example.com/rss")
         self.assertTrue(retrieved_feed.enabled)
 
@@ -37,7 +39,7 @@ class TestRssFeeds(BaseTestCase):
         """
 
         feed = RssFeeds.objects.create(
-            name="Feed 2", url="http://example.com/rss", discord_channel=None
+            name="Borg News", url="http://example.com/rss", discord_channel=None
         )
 
         self.assertIsNone(feed.discord_channel)
@@ -49,12 +51,12 @@ class TestRssFeeds(BaseTestCase):
         :return:
         :rtype:
         """
-        server = Servers.objects.create(server=1, name="Test Server")
+        server = Servers.objects.create(server=1, name="Starfleet")
         channel = Channels.objects.create(name="General", server=server, channel=1)
-        feed = RssFeeds.objects.create(name="Feed 3", discord_channel=channel)
+        feed = RssFeeds.objects.create(name="Enterprise News", discord_channel=channel)
 
         self.assertEqual(
-            str(feed), 'RSS Feed "Feed 3" for channel "General" On "Test Server"'
+            str(feed), 'RSS Feed "Enterprise News" for channel "General" On "Starfleet"'
         )
 
     def test_allows_disabling_rss_feed(self):
@@ -64,7 +66,7 @@ class TestRssFeeds(BaseTestCase):
         :return:
         :rtype:
         """
-        feed = RssFeeds.objects.create(name="Feed 4", enabled=True)
+        feed = RssFeeds.objects.create(name="Quark Reports", enabled=True)
         feed.enabled = False
         feed.save()
 
@@ -86,7 +88,7 @@ class TestRssFeeds(BaseTestCase):
         self.assertEqual(feed.url, "")
 
 
-class TestLastItem(BaseTestCase):
+class TestLastItem(NoSocketsTestCase):
     """
     Test the LastItem model.
     """
@@ -99,14 +101,14 @@ class TestLastItem(BaseTestCase):
         :rtype:
         """
 
-        feed = RssFeeds.objects.create(name="Feed 1", url="http://example.com/rss")
+        feed = RssFeeds.objects.create(name="Argus RSS", url="http://example.com/rss")
         item = LastItem.objects.create(
             rss_feed=feed,
-            rss_item_title="Sample Item",
+            rss_item_title="First Contact",
             rss_item_link="http://example.com/item",
         )
 
-        self.assertEqual(str(item), 'RSS Entry "Sample Item"')
+        self.assertEqual(str(item), 'RSS Entry "First Contact"')
 
     def test_handles_empty_item_title_gracefully(self):
         """
@@ -116,7 +118,7 @@ class TestLastItem(BaseTestCase):
         :rtype:
         """
 
-        feed = RssFeeds.objects.create(name="Feed 2", url="http://example.com/rss")
+        feed = RssFeeds.objects.create(name="Borg News", url="http://example.com/rss")
         item = LastItem.objects.create(
             rss_feed=feed,
             rss_item_title="",
@@ -133,18 +135,20 @@ class TestLastItem(BaseTestCase):
         :rtype:
         """
 
-        feed = RssFeeds.objects.create(name="Feed 3", url="http://example.com/rss")
+        feed = RssFeeds.objects.create(
+            name="Enterprise News", url="http://example.com/rss"
+        )
         item = LastItem.objects.create(
             rss_feed=feed,
             rss_item_time="2023-10-01T12:00:00Z",
-            rss_item_title="Item Title",
+            rss_item_title="Bajor Bulletin",
             rss_item_link="http://example.com/item",
             rss_item_guid="12345",
         )
         retrieved_item = LastItem.objects.get(id=item.id)
 
         self.assertEqual(retrieved_item.rss_item_time, "2023-10-01T12:00:00Z")
-        self.assertEqual(retrieved_item.rss_item_title, "Item Title")
+        self.assertEqual(retrieved_item.rss_item_title, "Bajor Bulletin")
         self.assertEqual(retrieved_item.rss_item_link, "http://example.com/item")
         self.assertEqual(retrieved_item.rss_item_guid, "12345")
 
@@ -156,7 +160,9 @@ class TestLastItem(BaseTestCase):
         :rtype:
         """
 
-        feed = RssFeeds.objects.create(name="Feed 4", url="http://example.com/rss")
+        feed = RssFeeds.objects.create(
+            name="Quark Reports", url="http://example.com/rss"
+        )
         item = LastItem.objects.create(
             rss_feed=feed,
             rss_item_guid="",

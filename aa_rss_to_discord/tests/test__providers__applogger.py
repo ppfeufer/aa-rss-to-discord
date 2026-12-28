@@ -5,13 +5,15 @@ Test for the providers module.
 # Standard Library
 import logging
 
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA RSS to Discord
 from aa_rss_to_discord import __title__
 from aa_rss_to_discord.providers.applogger import AppLogger
-from aa_rss_to_discord.tests import BaseTestCase
 
 
-class TestAppLogger(BaseTestCase):
+class TestAppLoggerProcess(NoSocketsTestCase):
     """
     Test the AppLogger provider.
     """

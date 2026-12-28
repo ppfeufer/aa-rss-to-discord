@@ -1,17 +1,19 @@
+# Alliance Auth
+from allianceauth.utils.testing import NoSocketsTestCase
+
 # AA RSS to Discord
 from aa_rss_to_discord.models import RssFeeds
-from aa_rss_to_discord.tests import BaseTestCase
 
 
-class TestRssFeedManager(BaseTestCase):
+class TestRssFeedManager(NoSocketsTestCase):
     """
     Test the RSS Feed Manager
     """
 
     def test_returns_only_enabled_feeds(self):
-        RssFeeds.objects.create(name="Feed 1", enabled=True)
-        RssFeeds.objects.create(name="Feed 2", enabled=False)
-        RssFeeds.objects.create(name="Feed 3", enabled=True)
+        RssFeeds.objects.create(name="Argus RSS", enabled=True)
+        RssFeeds.objects.create(name="Borg News", enabled=False)
+        RssFeeds.objects.create(name="Enterprise News", enabled=True)
 
         result = RssFeeds.objects.select_enabled()
 
@@ -19,8 +21,8 @@ class TestRssFeedManager(BaseTestCase):
         self.assertTrue(all(feed.enabled for feed in result))
 
     def test_handles_no_enabled_feeds_gracefully(self):
-        RssFeeds.objects.create(name="Feed 1", enabled=False)
-        RssFeeds.objects.create(name="Feed 2", enabled=False)
+        RssFeeds.objects.create(name="Argus RSS", enabled=False)
+        RssFeeds.objects.create(name="Borg News", enabled=False)
 
         result = RssFeeds.objects.select_enabled()
 
